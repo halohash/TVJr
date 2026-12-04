@@ -38,6 +38,9 @@ const TVJr = (() => {
   function normalizeShows(data) { return (Array.isArray(data) ? data : data.shows || []).map((show, index) => ({ ...show, id: String(show.id || `show-${index}`), title: showTitle(show), banner: show.banner || show.poster || fallback, episodes: Array.isArray(show.episodes) ? show.episodes : [] })); }
 
   function seededRandom(seed) {
+    if (!seed && seed !== 0) {
+        seed = new Date().toISOString().slice(0, 10).split('-').reverse().join('-');
+    } 
     let value = 0;
     for (let i = 0; i < String(seed).length; i++) value = (value * 31 + String(seed).charCodeAt(i)) >>> 0;
     return () => { value = (value * 1664525 + 1013904223) >>> 0; return value / 4294967296; };
@@ -47,10 +50,10 @@ const TVJr = (() => {
     if (Array.isArray(existing) && existing.length) return existing;
     if (!shows.length) return [];
     return [
-      { id: 'nexus-mix', name: 'Nexus Mix', seed: 'tvjr-nexus-mix', description: 'A varied channel generated from your show library.' },
-      { id: 'nexus-classics', name: 'Nexus Classics', seed: 'tvjr-classics', description: 'A second seeded schedule from the same library.' }
+      { id: 'nexus-mix', name: 'Nexus Mix', description: 'DEFAULT NEXUS CHANNEL DUE TO NO CHANNELS IN THE NEXUS.JSON' },
+      { id: 'nexus-classics', name: 'Nexus Classics', description: 'DEFAULT NEXUS CHANNEL DUE TO NO CHANNELS IN THE NEXUS.JSON' }
     ].map(channel => {
-      const random = seededRandom(channel.seed) || Date.now();
+      const random = seededRandom(channel.seed);
       const ordered = [...shows].sort(() => random() - 0.5);
       let minute = 0;
       const schedule = [];
