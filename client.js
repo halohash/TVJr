@@ -95,18 +95,30 @@ const TVJr = (() => {
       const desc = document.createElement('p'); desc.textContent = channel.description || `Seed: ${channel.seed || channel.id}`;
       const play = document.createElement('button'); play.className = 'text-button'; play.textContent = 'WATCH CHANNEL ›'; play.addEventListener('click', () => playNexus(channel));
       card.append(heading, desc, play);
-      (channel.schedule || []).slice(0, 4).forEach(item => { const line = document.createElement('div'); line.className = 'schedule-item'; const time = document.createElement('time'); time.textContent = formatMinutes(item.start); const title = document.createElement('span'); title.textContent = item.title || 'Program'; line.append(time, title); card.append(line); });
+      (channel.schedule || []).slice(0, 4).forEach(item => { const line = document.createElement('div'); line.className = 'schedule-item'; const time = document.createElement('time'); time.textContent = formatDuration(item.start); const title = document.createElement('span'); title.textContent = item.title || 'Program'; line.append(time, title); card.append(line); });
       nexus.append(card);
     });
   }
 
-  function formatMinutes(total) { const h = Math.floor(total / 60) % 24; const m = total % 60; return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`; }
+  function formatDuration(seconds) {
+  seconds = Math.floor(Number(seconds) || 0);
+
+  const h = Math.floor(seconds / 3600);
+  const m = Math.floor((seconds % 3600) / 60);
+  const s = seconds % 60;
+
+  if (h > 0) {
+    return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  return `${m}:${String(s).padStart(2, '0')}`;
+}
   function openShow(show) {
     state.currentShow = show; $('detailPoster').src = imageFor(show); $('detailPoster').onerror = () => { $('detailPoster').src = fallback; };
     $('detailTitle').textContent = showTitle(show); $('detailDescription').textContent = showDescription(show); $('detailMeta').textContent = [show.category, show.year].filter(Boolean).join(' • ') || 'ON DEMAND';
     const list = $('episodeList'); list.replaceChildren();
     const episodes = show.episodes.length ? show.episodes : (show.url ? [{ title: 'Play', url: show.url }] : []);
-    episodes.forEach((episode, index) => { const button = document.createElement('button'); button.className = 'episode-button'; button.textContent = episode.title || `Episode ${index + 1}`; const small = document.createElement('small'); small.textContent = [episode.description, episode.duration ? `${episode.duration} min` : ''].filter(Boolean).join(' • '); button.append(small); button.addEventListener('click', () => { $('detailModal').hidden = true; playMedia(episode.url, episode.title || show.title, showDescription(show), 'ON DEMAND'); }); list.append(button); });
+    episodes.forEach((episode, index) => { const button = document.createElement('button'); button.className = 'episode-button'; button.textContent = episode.title || `Episode ${index + 1}`; const small = document.createElement('small'); small.textContent = [episode.description, episode.duration ? formatDuration(episode.duration) : ''].filter(Boolean).join(' • '); button.append(small); button.addEventListener('click', () => { $('detailModal').hidden = true; playMedia(episode.url, episode.title || show.title, showDescription(show), 'ON DEMAND'); }); list.append(button); });
     if (!episodes.length) { const note = document.createElement('p'); note.textContent = 'No playable episodes have been added yet.'; list.append(note); }
     $('detailModal').hidden = false;
   }
