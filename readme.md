@@ -10,8 +10,7 @@ TV Jr. is a responsive On Demand and Live TV web app inspired by Android 4.4 `Th
 - `builder.html` — visual On Demand JSON builder
 - `ondemand.json` — On Demand show and episode library
 - `livetv.m3u` — Live TV playlist
-- `nexus.json` — static fallback Nexus channel data
-- `functions/nexus.json.js` — optional Cloudflare Pages Function that dynamically builds `/nexus.json` from `/ondemand.json`
+- `nexus.json` — Nexus channel data
 - `logo.png` — horizontal TV Jr. logo (176 × 62)
 - `mobilelogo.png` — square app logo (256 × 256)
 - `placeholder-show.png` — fallback 9:16 show artwork
