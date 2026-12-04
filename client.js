@@ -47,26 +47,51 @@ const TVJr = (() => {
   }
 
   function generateNexus(shows, existing) {
-    if (Array.isArray(existing) && existing.length) return existing;
-    if (!shows.length) return [];
-    return [
-      { id: 'nexus-mix', name: 'Nexus Mix', description: 'DEFAULT NEXUS CHANNEL DUE TO NO CHANNELS IN THE NEXUS.JSON' },
-      { id: 'nexus-classics', name: 'Nexus Classics', description: 'DEFAULT NEXUS CHANNEL DUE TO NO CHANNELS IN THE NEXUS.JSON' }
-    ].map(channel => {
-      const random = seededRandom(Math.floor(Date.now() / 86400000) + channel.id);
-      const ordered = [...shows].sort(() => random() - 0.5);
-      let minute = 0;
-      const schedule = [];
-      while (minute < 24 * 60) {
-        const show = ordered[schedule.length % ordered.length];
-        const episode = show.episodes.length ? show.episodes[Math.floor(random() * show.episodes.length)] : null;
-        const duration = Math.max(5, Number((episode && episode.duration) || show.duration || 30));
-        schedule.push({ start: minute, duration, showId: show.id, title: episode?.title || show.title, url: episode?.url || show.url || '' });
-        minute += duration;
-      }
-      return { ...channel, schedule };
-    });
-  }
+  if (!shows.length) return [];
+
+  const channels = Array.isArray(existing) && existing.length
+    ? existing
+    : [
+        { id: 'nexus-mix', name: 'Nexus Mix', description: 'Randomized programming' },
+        { id: 'nexus-classics', name: 'Nexus Classics', description: 'Randomized programming' }
+      ];
+
+  return channels.map((channel, index) => {
+    const random = seededRandom(Date.now() + String(channel.id || index));
+
+    const ordered = [...shows].sort(() => random() - 0.5);
+    let minute = 0;
+    const schedule = [];
+
+    while (minute < 24 * 60) {
+      const show = ordered[Math.floor(random() * ordered.length)];
+
+      const episode = show.episodes.length
+        ? show.episodes[Math.floor(random() * show.episodes.length)]
+        : null;
+
+      const duration = Math.max(
+        1,
+        Number((episode && episode.duration) || show.duration || 1800) / 60
+      );
+
+      schedule.push({
+        start: minute,
+        duration,
+        showId: show.id,
+        title: episode?.title || show.title,
+        url: episode?.url || show.url || ''
+      });
+
+      minute += duration;
+    }
+
+    return {
+      ...channel,
+      schedule
+    };
+  });
+}
 
   function posterCard(show) {
     const card = document.createElement('article'); card.className = 'poster-card';
