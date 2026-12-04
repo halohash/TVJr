@@ -178,12 +178,12 @@ function playNexus(channel) {
     return;
   }
 
-  const now = Date.now();
-  const secondsOfDay = (
-    now.getHours() * 3600 +
-    now.getMinutes() * 60 +
-    now.getSeconds()
-  );
+const now = new Date();
+const secondsOfDay = (
+  now.getHours() * 3600 +
+  now.getMinutes() * 60 +
+  now.getSeconds()
+);
 
   const totalDuration = channel.schedule.reduce(
     (sum, item) => sum + Number(item.duration || 30) * 60,
