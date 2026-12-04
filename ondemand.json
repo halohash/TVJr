@@ -72,6 +72,23 @@
           "duration": 2701
         }
       ]
+    },
+    {
+      "id": "1f0f4bd8-8e23-4317-b211-748910634494",
+      "title": "Curly Fries",
+      "description": "Curly Fries",
+      "category": "Food",
+      "year": "2020",
+      "banner": "https://cdn.discordapp.com/attachments/1471279295702896794/1578474767269503056/convert.7216ac92.png?ex=6b1454af&is=6b13032f&hm=8f3dda24ca6b2151c68d6501d935f64a8de3bf8225202010e8df038c485f8419&",
+      "episodes": [
+        {
+          "id": "f7c22fbb-8d93-4ee6-a975-3cb79d63e61e",
+          "title": "Curly Fries",
+          "description": "",
+          "url": "https://cdn.discordapp.com/attachments/1471279295702896794/1578475325233307688/snip.cc9499d5.mp4?ex=6b145534&is=6b1303b4&hm=fac5288d293e2e4508ac1f55c054a423737a643af1d269989d7e90b548265626&",
+          "duration": 1
+        }
+      ]
     }
   ]
 }
