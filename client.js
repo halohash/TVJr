@@ -149,7 +149,7 @@ const TVJr = (() => {
   }
 
   function stopHls() { if (state.hls) { state.hls.destroy(); state.hls = null; } }
-  function playMedia(url, title, description, type) {
+  function playMedia(url, title, description, type, startTime = 0) {
     if (!url) { toast('This program does not have a stream URL.'); return; }
     const video = $('videoPlayer'); stopHls(); video.pause(); video.removeAttribute('src'); video.load();
     $('playerTitle').textContent = title || 'Now playing'; $('playerDescription').textContent = description || ''; $('playerType').textContent = type;
@@ -158,20 +158,66 @@ const TVJr = (() => {
     if (isHls && !video.canPlayType('application/vnd.apple.mpegurl')) {
       if (window.Hls && Hls.isSupported()) { state.hls = new Hls(); state.hls.loadSource(url); state.hls.attachMedia(video); state.hls.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {})); }
       else { const script = document.createElement('script'); script.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js'; script.onload = () => { if (window.Hls && Hls.isSupported()) { state.hls = new Hls(); state.hls.loadSource(url); state.hls.attachMedia(video); state.hls.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {})); } else toast('HLS playback is not supported by this browser.'); }; document.head.append(script); }
-    } else { video.src = url; video.play().catch(() => toast('Press play to start this stream.')); }
+    } else { video.src = url;
+
+video.addEventListener('loadedmetadata', function seek() {
+  video.removeEventListener('loadedmetadata', seek);
+
+  if (startTime > 0 && Number.isFinite(video.duration)) {
+    video.currentTime = Math.min(startTime, Math.max(0, video.duration - 1));
+  }
+
+  video.play().catch(() => toast('Press play to start this stream.'));
+}); }
   }
   function playChannel(channel) { state.currentChannel = channel; document.querySelectorAll('.channel-row').forEach(row => row.classList.remove('selected')); playMedia(channel.url, channel.name, channel.group || 'Live television', 'LIVE TV'); }
 
-  function playNexus(channel) {
-    if (!channel.schedule?.length) { toast('This Nexus channel has no schedule.'); return; }
-    const now = new Date(); const minuteOfDay = now.getHours() * 60 + now.getMinutes();
-    const total = channel.schedule.reduce((sum, item) => sum + Number(item.duration || 30), 0) || 1440;
-    let cursor = minuteOfDay % total; let current = channel.schedule[0];
-    for (const item of channel.schedule) { if (cursor < Number(item.duration || 30)) { current = item; break; } cursor -= Number(item.duration || 30); }
-    const show = state.shows.find(item => item.id === current.showId);
-    playMedia(current.url || show?.url, `${channel.name}: ${current.title}`, show ? showDescription(show) : channel.description, 'NEXUS TV');
-    if (!current.url && !show?.url) toast('This scheduled item has no playable episode URL.');
+function playNexus(channel) {
+  if (!channel.schedule?.length) {
+    toast('This Nexus channel has no schedule.');
+    return;
   }
+
+  const now = Date.now();
+  const secondsOfDay = (
+    now.getHours() * 3600 +
+    now.getMinutes() * 60 +
+    now.getSeconds()
+  );
+
+  const totalDuration = channel.schedule.reduce(
+    (sum, item) => sum + Number(item.duration || 30) * 60,
+    0
+  ) || 86400;
+
+  let cursor = secondsOfDay % totalDuration;
+  let current = channel.schedule[0];
+
+  for (const item of channel.schedule) {
+    const duration = Number(item.duration || 30) * 60;
+
+    if (cursor < duration) {
+      current = item;
+      break;
+    }
+
+    cursor -= duration;
+  }
+
+  const show = state.shows.find(item => item.id === current.showId);
+
+  playMedia(
+    current.url || show?.url,
+    `${channel.name}: ${current.title}`,
+    show ? showDescription(show) : channel.description,
+    'NEXUS TV',
+    Math.floor(cursor)
+  );
+
+  if (!current.url && !show?.url) {
+    toast('This scheduled item has no playable episode URL.');
+  }
+}
 
   function showView(view) {
     state.currentView = view; document.querySelectorAll('.view').forEach(el => el.classList.toggle('active', el.id === `view-${view}`));
