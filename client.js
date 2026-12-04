@@ -53,7 +53,7 @@ const TVJr = (() => {
       { id: 'nexus-mix', name: 'Nexus Mix', description: 'DEFAULT NEXUS CHANNEL DUE TO NO CHANNELS IN THE NEXUS.JSON' },
       { id: 'nexus-classics', name: 'Nexus Classics', description: 'DEFAULT NEXUS CHANNEL DUE TO NO CHANNELS IN THE NEXUS.JSON' }
     ].map(channel => {
-      const random = seededRandom(channel.seed);
+      const random = seededRandom(Math.floor(Date.now() / 86400000) + channel.id);
       const ordered = [...shows].sort(() => random() - 0.5);
       let minute = 0;
       const schedule = [];
