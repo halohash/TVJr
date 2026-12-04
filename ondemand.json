@@ -2,14 +2,20 @@
   "version": 1,
   "shows": [
     {
-      "id": "sample-show",
-      "title": "Sample Show",
-      "description": "A sample entry to demonstrate the TV Jr. On Demand library. Replace this entry with your own shows and episodes.",
-      "category": "Demo",
-      "year": "2026",
-      "banner": "/placeholder-show.png",
+      "id": "53d1c9fe-3641-4ac5-9d88-4f6822ad17b0",
+      "title": "PCMag",
+      "description": "PCMag",
+      "category": "Reviews",
+      "year": "2014",
+      "banner": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/PCMag_logo_2024.svg/250px-PCMag_logo_2024.svg.png?utm_source=tvjr.pages.dev",
       "episodes": [
-        { "id": "sample-episode-1", "title": "Episode 1 — Welcome", "description": "Replace this URL with a playable MP4 or HLS stream.", "url": "https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4", "duration": 10 }
+        {
+          "id": "b515198c-ba5f-48bb-8725-7c4ce5774d29",
+          "title": "Google Nexus 9 Tablet - Hands On",
+          "description": "Google nexus 9 is very bright and very sharp but of course the first thing you notice is this is the first device with Android Lollipop",
+          "url": "https://archive.org/download/youtube-lIC0EFehnB4/lIC0EFehnB4.mp4",
+          "duration": 76
+        }
       ]
     }
   ]
