@@ -1,4 +1,7 @@
 {
   "version": 1,
-  "channels": []
+  "channels": [
+    { "id": "nexus-mix", "name": "Nexus Mix", "description": "A varied channel generated from your show library." },
+    { "id": "nexus-classics", "name": "Nexus Classics", "seed": "tvjr-classics", "description": "A second seeded schedule from the same library." }
+  ]
 }

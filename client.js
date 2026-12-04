@@ -50,7 +50,7 @@ const TVJr = (() => {
       { id: 'nexus-mix', name: 'Nexus Mix', seed: 'tvjr-nexus-mix', description: 'A varied channel generated from your show library.' },
       { id: 'nexus-classics', name: 'Nexus Classics', seed: 'tvjr-classics', description: 'A second seeded schedule from the same library.' }
     ].map(channel => {
-      const random = seededRandom(channel.seed);
+      const random = seededRandom(channel.seed) || Date.now();
       const ordered = [...shows].sort(() => random() - 0.5);
       let minute = 0;
       const schedule = [];
