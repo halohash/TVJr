@@ -17,6 +17,61 @@
           "duration": 76
         }
       ]
+    },
+    {
+      "id": "297e830e-ebb6-47f9-8659-96f5d210ab18",
+      "title": "G4 Videos",
+      "description": "G4 videos for your inconvenience",
+      "category": "Classics",
+      "year": "2010",
+      "banner": "",
+      "episodes": [
+        {
+          "id": "7f1865c0-83ba-4cb3-abde-9da3188ff831",
+          "title": "CES 2010: Google Nexus One Phone",
+          "description": "",
+          "url": "https://archive.org/download/g4tv.com-video43662/as20100107_googlenexusone_flv.mp4",
+          "duration": 58
+        },
+        {
+          "id": "2a106ac5-f2a3-4ae6-92d7-a0f0c844717f",
+          "title": "Samsung Galaxy Nexus 4G LTE Review",
+          "description": "",
+          "url": "https://archive.org/download/g4tv.com-video57315-flvhd/as20120213_gadgetpron_flvhd.mp4",
+          "duration": 435
+        }
+      ]
+    },
+    {
+      "id": "f1aa271c-a933-44de-a481-9256497bb14b",
+      "title": "Tech News Today",
+      "description": "Tech News Today is the TWIT Network's first daily tech news show. It is hosted by former CNET personality Tom Merritt, Co-Hosted by Sarah Lane and Iyaz Akhtar, and produced by Jason Howell. Starting in June 2012 the show format was changed, opening with The News Fuse daily headlines in order to open up more time for discussion of the top stories.",
+      "category": "",
+      "year": "2010",
+      "banner": "",
+      "episodes": [
+        {
+          "id": "dff97756-6020-42b0-aa3d-9e29adc5eb2e",
+          "title": "The Beard And The Blonde",
+          "description": "Google ditches Windows, Adobe's new iPad developer tools, and, oh yeah, and it's Becky and Tom's first episode!",
+          "url": "https://archive.org/download/Tech_News_Today_1/tnt0001_h264b_864x480_500.mp4",
+          "duration": 2743
+        },
+        {
+          "id": "bb25b45c-d2ba-498e-9099-8ec3cc8c2eae",
+          "title": "Steve Can't Let It Slide",
+          "description": "AT&T explains themselves, Steve Jobs dishes the dirt, text-to-video technology and more.  Steve Jobs gets hung up on why he just can't let Gizmodo get away with their horrible crime. Plus AT&T has a justification for popping a cap in your mobile bandwidth.",
+          "url": "https://archive.org/download/Tech_News_Today_2/tnt0002_h264b_864x480_500.mp4",
+          "duration": 2416
+        },
+        {
+          "id": "ccafb231-f1af-4827-9308-b49f5666ea9d",
+          "title": "Get A ShamWow And A Clue",
+          "description": "How quantum computing doesn't work, why Zuckerburg sweats, whether HP knows what a smartphone is, and more.  Facebook's Mark Zuckerburg sweated his way into trouble at D8, but he didn't get nearly the hate that AT&T did for threatening legal action over sending email to their CEO.",
+          "url": "https://archive.org/download/Tech_News_Today_3/tnt0003_h264b_864x480_500.mp4",
+          "duration": 2701
+        }
+      ]
     }
   ]
 }
