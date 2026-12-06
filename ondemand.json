@@ -46,30 +46,61 @@
       "id": "f1aa271c-a933-44de-a481-9256497bb14b",
       "title": "Tech News Today",
       "description": "Tech News Today is the TWIT Network's first daily tech news show. It is hosted by former CNET personality Tom Merritt, Co-Hosted by Sarah Lane and Iyaz Akhtar, and produced by Jason Howell. Starting in June 2012 the show format was changed, opening with The News Fuse daily headlines in order to open up more time for discussion of the top stories.",
-      "category": "",
+      "category": "Tech",
       "year": "2010",
       "banner": "",
       "episodes": [
         {
           "id": "dff97756-6020-42b0-aa3d-9e29adc5eb2e",
-          "title": "The Beard And The Blonde",
+          "title": "tnt0001_h264b_864x480_500.mp4",
           "description": "Google ditches Windows, Adobe's new iPad developer tools, and, oh yeah, and it's Becky and Tom's first episode!",
           "url": "https://archive.org/download/Tech_News_Today_1/tnt0001_h264b_864x480_500.mp4",
           "duration": 2743
         },
         {
           "id": "bb25b45c-d2ba-498e-9099-8ec3cc8c2eae",
-          "title": "Steve Can't Let It Slide",
+          "title": "tnt0002_h264b_864x480_500.mp4",
           "description": "AT&T explains themselves, Steve Jobs dishes the dirt, text-to-video technology and more.  Steve Jobs gets hung up on why he just can't let Gizmodo get away with their horrible crime. Plus AT&T has a justification for popping a cap in your mobile bandwidth.",
           "url": "https://archive.org/download/Tech_News_Today_2/tnt0002_h264b_864x480_500.mp4",
           "duration": 2416
         },
         {
           "id": "ccafb231-f1af-4827-9308-b49f5666ea9d",
-          "title": "Get A ShamWow And A Clue",
+          "title": "tnt0003_h264b_864x480_500.mp4",
           "description": "How quantum computing doesn't work, why Zuckerburg sweats, whether HP knows what a smartphone is, and more.  Facebook's Mark Zuckerburg sweated his way into trouble at D8, but he didn't get nearly the hate that AT&T did for threatening legal action over sending email to their CEO.",
           "url": "https://archive.org/download/Tech_News_Today_3/tnt0003_h264b_864x480_500.mp4",
           "duration": 2701
+        }
+      ]
+    },
+    {
+      "id": "13bfe92b-9463-45ab-9249-d38ce7861df6",
+      "title": "TV Jr. Hits",
+      "description": "",
+      "category": "",
+      "year": "",
+      "banner": "",
+      "episodes": [
+        {
+          "id": "2e4aa1ce-0512-4366-b664-1e4e54118e1b",
+          "title": "Gorillaz Phase Two",
+          "description": "",
+          "url": "https://archive.org/download/phase-two/PHASE_TWO.mp4",
+          "duration": 1191
+        },
+        {
+          "id": "34aac723-a8c9-4ff7-bc88-682b0c709321",
+          "title": "Gorillaz Phase One",
+          "description": "",
+          "url": "https://archive.org/download/phase-one_202108/PHASE_ONE.mp4",
+          "duration": 1442
+        },
+        {
+          "id": "294eb6a0-8a81-451b-b6f5-c5d1939dbfd1",
+          "title": "Microsoft E3 2008",
+          "description": "",
+          "url": "https://archive.org/download/microsoft-e3-2008/Microsoft%20-%20E3%202008.ia.mp4",
+          "duration": 5462
         }
       ]
     }
