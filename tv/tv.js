@@ -21,7 +21,7 @@ const TVJrTV = (() => {
     const $ = id => document.getElementById(id);
 
     const fallback = ROOT + "/placeholder-show.png";
-
+    const showDescription = show => show.description || show.desc || 'No description available.';
     const views = {
         home: "homeView",
         ondemand: "ondemandView",
@@ -242,8 +242,8 @@ const TVJrTV = (() => {
 
     async function load() {
         const [showsData, nexusData] = await Promise.all([
-            fetchJSON(ROOT + "/ondemand.json"),
-            fetchJSON(ROOT + "/nexus.json")
+            fetchJSON("/ondemand.json"),
+            fetchJSON("/nexus.json")
         ]);
 
         state.shows = normalizeShows(showsData);
