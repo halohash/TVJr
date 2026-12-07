@@ -538,3 +538,8 @@ button:focus, input:focus {
         max-height: 180px;
     }
 }
+#recentShows>.show-card>img {
+    width: 300px;
+    display: block;
+    height: 450px;
+}
