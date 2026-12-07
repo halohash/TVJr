@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#151515">
+    <title>TV Jr.</title>
+
+    <link rel="stylesheet" href="tv.css">
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-subtitle">ENTERTAINMENT</span>
+            <span id="sectionTitle">Home</span>
+        </div>
+
+        <img src="../logo.png" class="logo" alt="TV Jr.">
+    </header>
+
+    <main id="app">
+
+        <section id="homeView" class="view active home-background">
+            <div class="welcome">
+                <h1>Welcome to TV Jr.</h1>
+                <p>Your entertainment, all in one place.</p>
+            </div>
+
+            <div class="main-tiles">
+                <button class="main-tile tile-ondemand focusable"
+                    data-action="ondemand">
+                    <span class="material-icons">movie</span>
+                    <span>On Demand</span>
+                    <small>Watch your favorite shows</small>
+                </button>
+
+                <button class="main-tile tile-live focusable"
+                    data-action="live">
+                    <span class="material-icons">live_tv</span>
+                    <span>Live TV</span>
+                    <small>Watch live channels</small>
+                </button>
+
+                <button class="main-tile tile-nexus focusable"
+                    data-action="nexus">
+                    <span class="material-icons">schedule</span>
+                    <span>Nexus TV</span>
+                    <small>Always-on scheduled television</small>
+                </button>
+
+                <button class="main-tile tile-search focusable"
+                    data-action="search">
+                    <span class="material-icons">search</span>
+                    <span>Search</span>
+                    <small>Find something to watch</small>
+                </button>
+            </div>
+
+            <div class="home-bottom">
+                <h2>Recently Added</h2>
+                <div id="recentShows" class="poster-strip"></div>
+            </div>
+        </section>
+
+        <section id="ondemandView" class="view ondemand-background">
+            <div class="view-heading">
+                <div>
+                    <h1>On Demand</h1>
+                    <p>Watch whenever you want.</p>
+                </div>
+
+                <button class="icon-button focusable" data-action="search">
+                    <span class="material-icons">search</span>
+                </button>
+            </div>
+
+            <div id="showGrid" class="show-grid"></div>
+        </section>
+
+        <section id="liveView" class="view">
+            <div class="view-heading">
+                <div>
+                    <h1>Live TV</h1>
+                    <p>Available television channels.</p>
+                </div>
+            </div>
+
+            <div id="liveChannels" class="channel-grid"></div>
+        </section>
+
+        <section id="nexusView" class="view">
+            <div class="view-heading">
+                <div>
+                    <h1>Nexus TV</h1>
+                    <p>Seed-generated television channels.</p>
+                </div>
+            </div>
+
+            <div id="nexusChannels" class="channel-grid"></div>
+        </section>
+
+        <section id="searchView" class="view">
+            <div class="view-heading">
+                <div>
+                    <h1>Search</h1>
+                    <p>Find shows and episodes.</p>
+                </div>
+            </div>
+
+            <input
+                id="searchInput"
+                class="search-input focusable"
+                type="search"
+                placeholder="Search TV Jr."
+                autocomplete="off"
+            >
+
+            <div id="searchResults" class="show-grid"></div>
+        </section>
+
+    </main>
+
+    <section id="detailOverlay" class="overlay" hidden>
+        <div class="detail-panel">
+            <img id="detailPoster" class="detail-poster"
+                src="../placeholder-show.png" alt="">
+
+            <div class="detail-content">
+                <h1 id="detailTitle"></h1>
+                <p id="detailDescription"></p>
+                <small id="detailMeta"></small>
+
+                <h2>Episodes</h2>
+                <div id="episodeList" class="episode-list"></div>
+
+                <button class="metro-button focusable"
+                    data-action="back">
+                    <span class="material-icons">arrow_back</span>
+                    Back
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="playerOverlay" class="player-overlay" hidden>
+        <div class="player-top">
+            <div>
+                <small id="playerType">NOW PLAYING</small>
+                <h2 id="playerTitle">TV Jr.</h2>
+            </div>
+
+            <button class="player-close focusable"
+                data-action="back">
+                <span class="material-icons">close</span>
+            </button>
+        </div>
+
+        <video id="videoPlayer" controls playsinline></video>
+
+        <div class="player-bottom">
+            <span id="playerDescription"></span>
+            <span id="playerStatus">TV Jr.</span>
+        </div>
+    </section>
+
+    <div id="toast" class="toast"></div>
+
+    <footer class="remote-hint">
+        <span>← ↑ ↓ → Navigate</span>
+        <span>ENTER Select</span>
+        <span>ESC Back</span>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+    <script src="tv.js"></script>
+
+</body>
+</html>

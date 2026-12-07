@@ -1,0 +1,540 @@
+
+:root {
+    --yellow: #e8c900;
+    --pink: #e91e63;
+    --blue: #00a4ef;
+    --background: #151515;
+    --surface: #242424;
+    --text: #ffffff;
+    --muted: #aaaaaa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    width: 100%;
+    min-height: 100%;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    color: white;
+    border: 0;
+    cursor: pointer;
+}
+
+button:focus, input:focus {
+    outline: 3px solid white;
+    outline-offset: 4px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.topbar {
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 5%;
+    background: rgba(0, 0, 0, .78);
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 22px;
+}
+
+.brand-subtitle {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--muted);
+}
+
+.logo {
+    width: 150px;
+    max-height: 58px;
+    object-fit: contain;
+    object-position: right center;
+}
+
+.view {
+    display: none;
+    min-height: 100vh;
+    padding: 115px 5% 90px;
+}
+
+.view.active {
+    display: block;
+}
+
+.home-background {
+    background:
+        linear-gradient(90deg, rgba(0,0,0,.84), rgba(0,0,0,.3)),
+        url("./tvbg_default.png") center / cover fixed;
+}
+
+.ondemand-background {
+    background:
+        linear-gradient(90deg, rgba(0,0,0,.84), rgba(0,0,0,.35)),
+        url("./tvbg_ondemand.png") center / cover fixed;
+}
+
+.welcome h1 {
+    font-size: clamp(30px, 5vw, 56px);
+    font-weight: 300;
+    margin: 10px 0;
+}
+
+.welcome p {
+    color: #ccc;
+    font-size: 18px;
+}
+
+.main-tiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(150px, 1fr));
+    gap: 12px;
+    margin-top: 35px;
+    max-width: 1150px;
+}
+
+.main-tile {
+    height: 190px;
+    padding: 20px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 9px;
+    transition: transform .15s, filter .15s;
+}
+
+.main-tile .material-icons {
+    font-size: 42px;
+    margin-bottom: auto;
+}
+
+.main-tile > span:nth-child(2) {
+    font-size: 22px;
+}
+
+.main-tile small {
+    font-size: 12px;
+    opacity: .85;
+}
+
+.tile-ondemand {
+    background: #d81b60;
+}
+
+.tile-live {
+    background: #008cce;
+}
+
+.tile-nexus {
+    background: #673ab7;
+}
+
+.tile-search {
+    background: #424242;
+}
+
+.focusable:focus,
+.main-tile:focus,
+.poster-card:focus,
+.channel-card:focus,
+.episode-button:focus {
+    outline: 4px solid white;
+    outline-offset: 3px;
+    transform: scale(1.045);
+    z-index: 2;
+    filter: brightness(1.15);
+}
+
+.home-bottom {
+    margin-top: 35px;
+}
+
+.home-bottom h2 {
+    font-weight: 300;
+}
+
+.poster-strip {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding: 10px 5px 20px;
+}
+
+.poster-card {
+    background: #242424;
+    min-width: 140px;
+    width: 140px;
+    border: 0;
+    padding: 0 0 12px;
+    text-align: left;
+}
+
+.poster-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.poster-card strong {
+    display: block;
+    padding: 10px 9px 0;
+    font-size: 14px;
+}
+
+.view-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.view-heading h1 {
+    font-size: 38px;
+    font-weight: 300;
+    margin: 0 0 8px;
+}
+
+.view-heading p {
+    color: var(--muted);
+    margin: 0;
+}
+
+.icon-button {
+    width: 55px;
+    height: 55px;
+    background: var(--pink);
+}
+
+.show-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 22px;
+}
+
+.show-card {
+    text-align: left;
+    padding: 0;
+    background: #252525;
+    transition: transform .15s;
+}
+
+.show-card img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    display: block;
+    object-fit: cover;
+}
+
+.show-card .show-info {
+    padding: 12px;
+}
+
+.show-card strong {
+    font-size: 15px;
+}
+
+.show-card small {
+    display: block;
+    color: #aaa;
+    margin-top: 5px;
+}
+
+.channel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 14px;
+}
+
+.channel-card {
+    min-height: 110px;
+    padding: 20px;
+    text-align: left;
+    background: #292929;
+    border-left: 5px solid var(--blue);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.channel-card.nexus {
+    border-color: #9c70e8;
+}
+
+.channel-card img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    background: #181818;
+}
+
+.channel-number {
+    color: #aaa;
+    font-size: 14px;
+}
+
+.channel-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.channel-copy strong {
+    font-size: 18px;
+}
+
+.channel-copy small {
+    color: #aaa;
+}
+
+.channel-tag {
+    margin-left: auto;
+    font-size: 10px;
+    color: var(--blue);
+    letter-spacing: 1px;
+}
+
+.search-input {
+    width: 100%;
+    max-width: 700px;
+    padding: 18px;
+    font-size: 20px;
+    background: #292929;
+    color: white;
+    border: 1px solid #555;
+    margin-bottom: 25px;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    overflow-y: auto;
+    background: rgba(0,0,0,.96);
+    padding: 8vh 7%;
+}
+
+.detail-panel {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 35px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.detail-poster {
+    width: 100%;
+    max-height: 440px;
+    object-fit: cover;
+}
+
+.detail-content h1 {
+    font-size: 38px;
+    font-weight: 300;
+}
+
+.detail-content p {
+    color: #ccc;
+    line-height: 1.7;
+}
+
+.detail-content small {
+    color: #aaa;
+}
+
+.detail-content h2 {
+    margin-top: 35px;
+    font-weight: 300;
+}
+
+.episode-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.episode-button {
+    background: #292929;
+    padding: 17px;
+    text-align: left;
+    font-size: 16px;
+}
+
+.episode-button small {
+    display: block;
+    margin-top: 7px;
+}
+
+.metro-button {
+    padding: 13px 20px;
+    background: #333;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.player-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+}
+
+.player-top {
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.player-top small {
+    color: var(--blue);
+    letter-spacing: 2px;
+}
+
+.player-top h2 {
+    margin: 5px 0;
+    font-weight: 300;
+}
+
+.player-close {
+    background: #333;
+    padding: 12px;
+}
+
+#videoPlayer {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    background: black;
+    object-fit: contain;
+}
+
+.player-bottom {
+    min-height: 55px;
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 25px;
+    color: #aaa;
+    font-size: 13px;
+}
+
+.remote-hint {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 13px 5%;
+    background: rgba(0,0,0,.85);
+    display: flex;
+    gap: 25px;
+    color: #aaa;
+    font-size: 12px;
+    z-index: 15;
+}
+
+.toast {
+    position: fixed;
+    bottom: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: white;
+    padding: 13px 22px;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s;
+}
+
+.toast.show {
+    opacity: 1;
+}
+
+@media(max-width: 800px) {
+    .main-tiles {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .main-tile {
+        height: 155px;
+    }
+
+    .view {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .detail-panel {
+        grid-template-columns: 120px 1fr;
+        gap: 18px;
+    }
+
+    .detail-content h1 {
+        font-size: 25px;
+    }
+
+    .remote-hint {
+        justify-content: center;
+        gap: 12px;
+        font-size: 10px;
+    }
+}
+
+@media(max-width: 480px) {
+    .logo {
+        width: 110px;
+    }
+
+    .main-tiles {
+        gap: 8px;
+    }
+
+    .main-tile {
+        padding: 13px;
+    }
+
+    .show-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .detail-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-poster {
+        width: 120px;
+        max-height: 180px;
+    }
+}
